@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FITLens</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="auth-page" class="page">
+    <h1>Welcome User!</h1>
+
+    <input id="email" type="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+    <button onclick="register()">Register</button>
+
+    <p id="auth-error"></p>
+</div>
+
+
+<div id="home-page" class="page hidden">
+    <header>
+        <h2>Fashion AI Recommendation System</h2>
+        <button onclick="logout()">Logout</button>
+    </header>
+
+    <div class="content">
+        <textarea id="issue" placeholder="Describe your fashion issue or preference..."></textarea>
+
+        <p>Or upload an image:</p>
+        <input type="file" accept="image/*" onchange="previewImage(event)">
+        <img id="preview" class="hidden">
+
+        <button onclick="generateRecommendation()">Get AI Recommendation</button>
+
+        <div id="result"></div>
+    </div>
+
+    <footer>Happy Shopping 🛍️</footer>
+</div>
+
+<script src="https://unpkg.com/@supabase/supabase-js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
